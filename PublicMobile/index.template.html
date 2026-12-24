@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>猫猫资料库 · 手机版</title>
+<meta name="description" content="猫猫资料库手机版：无人机测绘技术、融媒体中心、数字媒体系宣传部的公开学习与工作资料，可在线查看与下载。">
+<meta name="theme-color" content="#f4f2ec">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="猫猫资料库">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-in">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="14" cy="30" rx="6.5" ry="8.5" transform="rotate(-22 14 30)"/><ellipse cx="25" cy="17" rx="6" ry="8"/><ellipse cx="39" cy="17" rx="6" ry="8" transform="rotate(8 39 17)"/><ellipse cx="50" cy="30" rx="6.5" ry="8.5" transform="rotate(22 50 30)"/></svg></span>
+    <div class="tt"><b>猫猫资料库 <i class="ver">手机版</i></b><small>无人机测绘 · 融媒体中心 · 数字媒体系宣传部</small></div>
+    <button class="icon-btn" id="shareBtn" title="分享给朋友" aria-label="分享">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+  </div>
+  <div class="searchbar">
+    <div class="box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="search" type="search" placeholder="搜索资料标题、标签…" autocomplete="off" spellcheck="false">
+    </div>
+  </div>
+  <div class="tabs" id="catTabs"></div>
+</header>
+
+<main>
+  <div class="tabs typebar" id="typeTabs"></div>
+  <div id="chips" class="chips hidden"></div>
+  <div id="resultMeta" class="meta"></div>
+  <div id="list"></div>
+  <div id="moreWrap" class="more hidden"><button id="moreBtn"></button></div>
+  <div id="emptyState" class="empty hidden">
+    <div class="big">这里还没有匹配的资料</div>
+    <div>换一个关键词，或者清除筛选条件再试试。</div>
+    <p style="margin-top:14px"><button id="emptyReset" class="btn-dl">清除全部筛选</button></p>
+  </div>
+</main>
+
+<footer>猫猫资料库 · 手机版（可安装到主屏幕）<br>公开目录与在线查看/下载 · 已剔除个人简历、成绩测评、名单等隐私文档 · 大型数据集仅展示目录</footer>
+
+<div class="installbar" id="installBar">
+  <div class="txt" id="installTxt"></div>
+  <button class="go" id="installGo">安装</button>
+  <button class="x" id="installClose" aria-label="关闭">×</button>
+</div>
+<div id="toast" class="toast" role="status"></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

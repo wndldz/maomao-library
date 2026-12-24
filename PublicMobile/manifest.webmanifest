@@ -1,0 +1,17 @@
+{
+  "name": "猫猫资料库",
+  "short_name": "猫猫资料库",
+  "description": "无人机测绘技术 · 融媒体中心 · 数字媒体系宣传部 公开资料库，支持在线查看与下载。",
+  "lang": "zh-CN",
+  "start_url": "./index.html?sharecode=7E7CXOFDLW",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f2ec",
+  "theme_color": "#f4f2ec",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
