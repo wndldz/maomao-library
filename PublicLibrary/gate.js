@@ -22,7 +22,7 @@
   }
 
   function isAuthed() {
-    try { return localStorage.getItem(KEY) === HASH; } catch (e) { return false; }
+    try { return sessionStorage.getItem(KEY) === HASH; } catch (e) { return false; }
   }
   function sync() {
     var g = document.getElementById('gate');
@@ -38,13 +38,14 @@
   function init() {
     var form = document.getElementById('gateForm');
     if (!form) return;
+    try { localStorage.removeItem(KEY); } catch (e) {} // 清理旧版永久登录标记
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var inp = document.getElementById('gatePass'), err = document.getElementById('gateErr');
       var v = String(inp.value || '').trim();
       if (!v) { err.textContent = '请输入访问密码'; return; }
       if (mix(SALT + v) === HASH) {
-        try { localStorage.setItem(KEY, HASH); } catch (e) {}
+        try { sessionStorage.setItem(KEY, HASH); } catch (e) {}
         err.textContent = ''; inp.value = '';
         sync();
       } else {
@@ -58,7 +59,7 @@
       var b = ev.target && ev.target.closest ? ev.target.closest('[data-gate-logout]') : null;
       if (b) {
         ev.preventDefault();
-        try { localStorage.removeItem(KEY); } catch (e) {}
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
         location.reload();
       }
     });

@@ -90,7 +90,7 @@ node tools/build-mobile-inline.js       # 由 PublicMobile/index.template.html �
 
 - **本仓库不含任何真实资料索引、原文件、账号哈希、API 密钥或凭据文本**；`.gitignore` 已排除 `MaoMaoLibrary/auth.json`、`MaoMaoLibrary/data/`、`PublicLibrary/{files,view,catalog.js}`、`PublicMobile/{files,view,catalog.js,index.html}` 等运行时/生成数据。
 - 公开版脱敏规则集中在 `MaoMaoLibrary/tools/build-public.js` 的 `SENSITIVE` 正则、`NAMES` 名单与 `JUNK_TITLE` 过滤；三分类之外的「综合资料」默认不公开。可按自身需要审阅调整。
-- **访问密码门**（`MaoMaoLibrary/tools/gate.client.js` / `gate.css` / `gate.html`，构建时注入首页与每个在线预览页）：校验通过后写入 `localStorage`，页面右上角/页脚可「退出」清除。它属于**纯前端软门禁**（密码只存校验值、不存明文），适合挡住随手点开链接的人；静态站点无法替代服务端鉴权，直链文件（`files/`）与预览页源码仍可能被绕过页面直接访问，如需严格保密请改用带服务端登录的部署方式。
+- **访问密码门**（`MaoMaoLibrary/tools/gate.client.js` / `gate.css` / `gate.html`，构建时注入首页与每个在线预览页）：校验通过后写入 **`sessionStorage`**（仅当前标签页 / 当前 App 会话有效）——同一标签内刷新无需重输；**关闭标签页、关闭浏览器，或在手机上清理后台 / 划掉 App 后再次打开，需要重新输入密码**；页面右上角/页脚「退出」可立即清除。它属于**纯前端软门禁**（密码只存校验值、不存明文），适合挡住随手点开链接的人；静态站点无法替代服务端鉴权，直链文件（`files/`）与预览页源码仍可能被绕过页面直接访问，如需严格保密请改用带服务端登录的部署方式。
 - 若重新部署到自己的域名/托管，请使用自己的分享凭证，不要把参考链接中的 `sharecode` 当作通用密钥。
 
 ## License
