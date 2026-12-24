@@ -21,10 +21,12 @@ let html = read('index.template.html');
 const css = read('style.css');
 const cat = read('catalog.js');
 const app = read('app.js');
+const gate = fs.readFileSync(path.join(__dirname, 'gate.client.js'), 'utf8');
 
 html = html.replace('<link rel="stylesheet" href="style.css">', '<style>\n' + css + '\n</style>');
+html = html.replace('<script src="gate.js"></script>', '<script>\n' + gate + '\n</script>');
 html = html.replace('<script src="catalog.js"></script>\n<script src="app.js"></script>', '<script>\n' + cat + '\n</script>\n<script>\n' + app + '\n</script>');
-if (/href="style\.css"|src="(app|catalog)\.js"/.test(html)) { console.error('内联失败：模板里的外链标签没匹配上'); process.exit(1); }
+if (/href="style\.css"|src="(app|catalog|gate)\.js"/.test(html)) { console.error('内联失败：模板里的外链标签没匹配上'); process.exit(1); }
 
 fs.writeFileSync(OUT, html, 'utf8');
 console.log('已生成单文件：' + OUT + '（' + Buffer.byteLength(html) + ' 字节）');

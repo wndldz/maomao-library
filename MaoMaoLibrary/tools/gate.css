@@ -1,0 +1,38 @@
+/* ===== 公开版访问密码门 ===== */
+.gate {
+  position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background:
+    radial-gradient(900px 500px at 12% -10%, rgba(194, 87, 43, .10), transparent 60%),
+    radial-gradient(800px 520px at 95% 110%, rgba(31, 111, 107, .12), transparent 60%),
+    #f4f2ec;
+}
+.gate.gate-hide { display: none; }
+.gate-card {
+  width: 100%; max-width: 380px; text-align: center;
+  background: rgba(255, 255, 255, .9); border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 24px; padding: 34px 30px 24px;
+  box-shadow: 0 28px 60px -28px rgba(45, 32, 18, .35);
+}
+.gate-logo {
+  width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 14px; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(145deg, #d3713f, #b84c22);
+  box-shadow: 0 10px 22px -10px rgba(184, 76, 34, .65);
+}
+.gate-logo svg { width: 62%; height: 62%; }
+.gate-card h2 { font-size: 21px; letter-spacing: 3px; margin: 0 0 6px; color: #1e1c19; }
+.gate-card p { font-size: 12.5px; color: #7a7468; margin: 0 0 18px; line-height: 1.6; }
+.gate-card input {
+  width: 100%; height: 46px; border-radius: 12px; border: 1px solid #e6e2d8; background: #fbfaf7;
+  padding: 0 14px; font-size: 16px; outline: none; text-align: center; letter-spacing: 3px;
+}
+.gate-card input:focus { border-color: #c2572b; background: #fff; box-shadow: 0 0 0 4px rgba(194, 87, 43, .12); }
+.gate-err { min-height: 18px; font-size: 12px; color: #b42318; margin: 6px 0 8px; }
+.gate-card button {
+  width: 100%; height: 46px; border-radius: 12px; background: #1e1c19; color: #fff;
+  font-size: 14.5px; font-weight: 600; letter-spacing: 3px; cursor: pointer; border: none;
+}
+.gate-card button:hover { background: #c2572b; }
+.gate-card .gate-foot { margin: 16px 0 0; font-size: 11px; color: #a39c8e; }
+.gate-card.shake { animation: gateShake .36s ease; }
+@keyframes gateShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }

@@ -12,6 +12,8 @@
 
 公开版是脱敏后的资料目录：支持在线查看（Office 文档文字抽取预览、PDF/图片直开）与下载；已剔除简历、成绩测评、班级名单等隐私文档，大型数据集只展示目录。完整索引仅本机登录版可见。
 
+> **访问验证**：电脑端、手机端与安卓客户端均已开启访问密码验证——打开链接后需先输入访问密码才能查看目录与预览（密码由站长单独告知，不写入本仓库）。本机登录版使用独立的账号 + 密码。
+
 ## 功能概览
 
 - **本机版** `MaoMaoLibrary/`：只读扫描指定目录 → 关键词打分自动分类 → 同名去重合并 → 零依赖 Node 服务（仅监听 `127.0.0.1`，登录会话 + API 访问密钥）→ 搜索 / 分类 / 类型 / 来源筛选、列表与卡片视图、调用系统默认程序打开文件、资源管理器定位、复制路径。
@@ -88,6 +90,7 @@ node tools/build-mobile-inline.js       # 由 PublicMobile/index.template.html �
 
 - **本仓库不含任何真实资料索引、原文件、账号哈希、API 密钥或凭据文本**；`.gitignore` 已排除 `MaoMaoLibrary/auth.json`、`MaoMaoLibrary/data/`、`PublicLibrary/{files,view,catalog.js}`、`PublicMobile/{files,view,catalog.js,index.html}` 等运行时/生成数据。
 - 公开版脱敏规则集中在 `MaoMaoLibrary/tools/build-public.js` 的 `SENSITIVE` 正则、`NAMES` 名单与 `JUNK_TITLE` 过滤；三分类之外的「综合资料」默认不公开。可按自身需要审阅调整。
+- **访问密码门**（`MaoMaoLibrary/tools/gate.client.js` / `gate.css` / `gate.html`，构建时注入首页与每个在线预览页）：校验通过后写入 `localStorage`，页面右上角/页脚可「退出」清除。它属于**纯前端软门禁**（密码只存校验值、不存明文），适合挡住随手点开链接的人；静态站点无法替代服务端鉴权，直链文件（`files/`）与预览页源码仍可能被绕过页面直接访问，如需严格保密请改用带服务端登录的部署方式。
 - 若重新部署到自己的域名/托管，请使用自己的分享凭证，不要把参考链接中的 `sharecode` 当作通用密钥。
 
 ## License

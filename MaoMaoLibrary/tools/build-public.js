@@ -16,6 +16,10 @@ const SRC = path.join(APP, 'data', 'library.json');
 const OUT_DIR = path.join(WS, 'PublicLibrary');
 const FILES_DIR = path.join(OUT_DIR, 'files');
 const VIEW_DIR = path.join(OUT_DIR, 'view');
+// 访问密码门（首页与每个在线预览页共用同一套）
+const GATE_JS = fs.readFileSync(path.join(__dirname, 'gate.client.js'), 'utf8');
+const GATE_CSS = fs.readFileSync(path.join(__dirname, 'gate.css'), 'utf8');
+const GATE_HTML = fs.readFileSync(path.join(__dirname, 'gate.html'), 'utf8').trim();
 
 const MAX_HOST_BYTES = 20 * 1024 * 1024;
 const HOST_TYPES = new Set(['文档', '演示', '表格', 'PDF', '图片', '工程图']);
@@ -190,7 +194,7 @@ function viewPage(e, bodyHtml) {
     'img.pic{max-width:100%;border-radius:12px;display:block;margin:0 auto}' +
     '.fallback{color:#7a7468;font-size:14px;background:#f7f5ef;border:1px dashed #e6e2d8;border-radius:12px;padding:18px}' +
     '@media (max-width:600px){.card{padding:18px 16px}h1{font-size:18px}}' +
-    '</style></head><body>' +
+    '</style><style>' + GATE_CSS + '</style></head><body>' + GATE_HTML +
     '<div class="bar"><span class="logo"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="14" cy="30" rx="6.5" ry="8.5" transform="rotate(-22 14 30)"/><ellipse cx="25" cy="17" rx="6" ry="8"/><ellipse cx="39" cy="17" rx="6" ry="8" transform="rotate(8 39 17)"/><ellipse cx="50" cy="30" rx="6.5" ry="8.5" transform="rotate(22 50 30)"/></svg></span>' +
     '<span class="t">猫猫资料库 · 公开版</span><span class="sp"></span>' +
     '<a class="btn" href="../index.html">← 返回目录</a>' +
@@ -199,7 +203,7 @@ function viewPage(e, bodyHtml) {
     '<div class="meta"><span>' + esc(e.type) + ' · ' + esc(e.ext.toUpperCase()) + '</span><span>' + esc(hsize(e.size)) + '</span><span>' + esc(hdate(e.mtime)) + '</span></div>' +
     bodyHtml +
     '<div class="tip">公开版在线预览：文字内容提取自原文档，排版从简；完整效果请下载原文件用 WPS / Office 打开。</div>' +
-    '</div></div></body></html>\n';
+    '</div></div><script>\n' + GATE_JS + '\n</script></body></html>\n';
 }
 
 function buildPreview(e, srcPath) {

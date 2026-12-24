@@ -11,6 +11,21 @@
 </head>
 <body class="pub">
 
+<div id="gate" class="gate">
+  <div class="gate-card" id="gateCard">
+    <div class="gate-logo" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="14" cy="30" rx="6.5" ry="8.5" transform="rotate(-22 14 30)"/><ellipse cx="25" cy="17" rx="6" ry="8"/><ellipse cx="39" cy="17" rx="6" ry="8" transform="rotate(8 39 17)"/><ellipse cx="50" cy="30" rx="6.5" ry="8.5" transform="rotate(22 50 30)"/></svg></div>
+    <h2>猫猫资料库 · 公开版</h2>
+    <p>请输入访问密码后查看资料</p>
+    <form id="gateForm" autocomplete="off" novalidate>
+      <input id="gatePass" type="password" placeholder="访问密码" autocomplete="current-password" inputmode="numeric">
+      <div id="gateErr" class="gate-err" role="alert"></div>
+      <button type="submit">验证进入</button>
+    </form>
+    <p class="gate-foot">本资料库仅向获得访问密码的人开放</p>
+  </div>
+</div>
+
+
 <header class="topbar">
   <div class="topbar-brand">
     <div class="brand-mark sm" aria-hidden="true">
@@ -27,7 +42,8 @@
     <kbd id="searchKbd">/</kbd>
   </div>
   <div class="topbar-right">
-    <span class="pub-open">任何人有链接即可访问</span>
+    <span class="pub-open">已开启访问验证</span>
+    <button class="ghost-btn" data-gate-logout title="退出访问验证">退出</button>
   </div>
 </header>
 
@@ -84,6 +100,7 @@
 </div>
 <footer class="appfoot" id="appfoot">猫猫资料库 · 公开版：提供资料目录与在线查看/下载（已剔除个人简历、成绩测评、班级名单等隐私文档；大型数据集仅展示目录）。</footer>
 
+<script src="gate.js"></script>
 <script src="catalog.js"></script>
 <script src="app.js"></script>
 </body>
