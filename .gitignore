@@ -5,6 +5,7 @@ MaoMaoLibrary/runtime/
 MaoMaoLibrary/launch.vbs
 
 # 公开站点的生成物（由 tools/build-public.js / build-mobile-inline.js 生成）
+PublicLibrary/index.html
 PublicLibrary/catalog.js
 PublicLibrary/files/
 PublicLibrary/view/

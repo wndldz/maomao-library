@@ -117,7 +117,9 @@ function pptxSlides(zip) {
     let s = xml.toString('utf8');
     s = s.replace(/<a:br[^>]*\/>/g, '\n').replace(/<\/a:p>/g, '\n').replace(/<[^>]+>/g, '');
     s = cleanLines(decodeXml(s));
-    if (s) out.push({ idx: sl.idx, text: s.slice(0, 6000) });
+    // 清掉 PPT 模板里夹带的样式标记噪声（如 style.visibilityppt_xppt_y）
+    s = s.replace(/(?:style\.visibility|ppt_[xy])+/gi, '').replace(/[ \t]{2,}/g, ' ').trim();
+    out.push({ idx: sl.idx, text: s ? s.slice(0, 6000) : '（本页为图片 / 图形内容，无文字）' });
   }
   return out.length ? out : null;
 }

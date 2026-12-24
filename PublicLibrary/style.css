@@ -441,3 +441,7 @@ svg { display: block; }
 .gate-card.shake { animation: gateShake .36s ease; }
 @keyframes gateShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 
+
+/* 文字版预览链接 */
+.act-text { display: inline-flex; align-items: center; height: 32px; padding: 0 6px; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.act-text:hover { color: var(--accent); }

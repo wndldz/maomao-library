@@ -95,8 +95,14 @@
     var typeInfo = e.type + (e.kind === 'folder' ? ' · ' + e.fileCount + ' 个文件' : '');
     var actions = '';
     if (e.hosted) {
-      if (e.view === 'page' && e.preview) actions += '<a class="btn-view" href="' + esc(e.preview) + '">查看</a>';
-      else if (e.view === 'pdf' || e.view === 'image') actions += '<a class="btn-view" href="' + esc(e.file) + '" target="_blank" rel="noopener">查看</a>';
+      if (OFFICE_EXT[e.ext] && e.file) {
+        actions += '<a class="btn-view" href="' + esc(officeUrl(e)) + '" target="_blank" rel="noopener">查看</a>';
+        if (e.preview) actions += '<a class="btn-dl" href="' + esc(e.preview) + '">文字版</a>';
+      } else if (e.view === 'page' && e.preview) {
+        actions += '<a class="btn-view" href="' + esc(e.preview) + '">查看</a>';
+      } else if (e.view === 'pdf' || e.view === 'image') {
+        actions += '<a class="btn-view" href="' + esc(e.file) + '" target="_blank" rel="noopener">查看</a>';
+      }
       actions += '<a class="btn-dl" href="' + esc(e.file) + '" download>' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>下载</a>';
     } else {
@@ -169,6 +175,11 @@
     var u = location.href;
     if (u.indexOf('sharecode=') === -1) u += (u.indexOf('?') === -1 ? '?' : '&') + 'sharecode=' + SHARE_CODE;
     return u;
+  }
+  var OFFICE_EXT = { docx: 1, xlsx: 1, pptx: 1 };
+  function officeUrl(e) {
+    var src = location.origin + '/' + e.file + '?sharecode=' + SHARE_CODE;
+    return 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(src);
   }
   $('shareBtn').addEventListener('click', function () {
     var url = shareUrl();
