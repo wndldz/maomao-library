@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const OFFICE = require('./render-office');
 
 const APP = path.join(__dirname, '..');
 const WS = path.join(APP, '..');
@@ -16,6 +17,7 @@ const SRC = path.join(APP, 'data', 'library.json');
 const OUT_DIR = path.join(WS, 'PublicLibrary');
 const FILES_DIR = path.join(OUT_DIR, 'files');
 const VIEW_DIR = path.join(OUT_DIR, 'view');
+const VIEW_MEDIA_DIR = path.join(OUT_DIR, 'view_media');
 // 访问密码门（首页与每个在线预览页共用同一套）
 const GATE_JS = fs.readFileSync(path.join(__dirname, 'gate.client.js'), 'utf8');
 const GATE_CSS = fs.readFileSync(path.join(__dirname, 'gate.css'), 'utf8');
@@ -171,7 +173,7 @@ function tableText(zip, ext) {
 }
 
 // ---------- 预览页模板 ----------
-function viewPage(e, bodyHtml) {
+function viewPage(e, bodyHtml, note) {
   const dl = 'files/' + e.id + '.' + e.ext;
   return '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + esc(e.title) + ' · 猫猫资料库公开版</title><link rel="icon" href="../favicon.ico">' +
@@ -195,6 +197,16 @@ function viewPage(e, bodyHtml) {
     '.pdf{width:100%;height:78vh;border:1px solid #e6e2d8;border-radius:12px;background:#fff}' +
     'img.pic{max-width:100%;border-radius:12px;display:block;margin:0 auto}' +
     '.fallback{color:#7a7468;font-size:14px;background:#f7f5ef;border:1px dashed #e6e2d8;border-radius:12px;padding:18px}' +
+    '.doc.rich{font-size:14.5px;line-height:1.8;color:#1e1c19}.doc.rich h1{font-size:22px;margin:18px 0 10px;line-height:1.4}.doc.rich h2{font-size:18px;margin:16px 0 8px}.doc.rich h3{font-size:15.5px;color:#1e1c19;border:0;margin:14px 0 6px;padding:0}.doc.rich h4,.doc.rich h5,.doc.rich h6{font-size:14.5px;margin:12px 0 6px}' +
+    '.doc.rich p{margin:0 0 10px;white-space:pre-wrap;word-break:break-word}.doc.rich ul,.doc.rich ol{margin:0 0 10px;padding-left:24px}.doc.rich li{margin:3px 0}' +
+    '.doc.rich img{max-width:100%;height:auto;border-radius:8px;display:block;margin:10px auto}' +
+    '.doc.rich table{margin:10px 0;font-size:13px}.doc.rich td,.doc.rich th{border:1px solid #ddd8cc;padding:6px 9px;vertical-align:top}' +
+    '.doc.rich blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid #e6e2d8;color:#5d574c}' +
+    '.xls-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.xls-tab{border:1px solid #e6e2d8;background:#fff;color:#3d3830;border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer}.xls-tab.on{background:#1e1c19;color:#fff;border-color:#1e1c19}' +
+    '.xls-panel{display:none}.xls-panel.on{display:block}.xls-scroll{overflow:auto;max-height:74vh;border:1px solid #e6e2d8;border-radius:10px;background:#fff}' +
+    'table.xls{border-collapse:collapse;font-size:12.5px;min-width:100%}table.xls td{border:1px solid #e6e2d8;padding:5px 8px;vertical-align:top;white-space:pre-wrap;word-break:break-word}table.xls tr:first-child td{background:#f7f5ef;font-weight:600}' +
+    '.xls-note{font-size:12px;color:#a39c8e;margin-top:8px}' +
+    '@media (max-width:600px){.card{padding:16px 12px}}' +
     '@media (max-width:600px){.card{padding:18px 16px}h1{font-size:18px}}' +
     '</style><style>' + GATE_CSS + '</style></head><body>' + GATE_HTML +
     '<div class="bar"><span class="logo"><svg viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="44" rx="14" ry="11"/><ellipse cx="14" cy="30" rx="6.5" ry="8.5" transform="rotate(-22 14 30)"/><ellipse cx="25" cy="17" rx="6" ry="8"/><ellipse cx="39" cy="17" rx="6" ry="8" transform="rotate(8 39 17)"/><ellipse cx="50" cy="30" rx="6.5" ry="8.5" transform="rotate(22 50 30)"/></svg></span>' +
@@ -204,17 +216,34 @@ function viewPage(e, bodyHtml) {
     '<div class="wrap"><div class="card"><h1>' + esc(e.title) + '</h1>' +
     '<div class="meta"><span>' + esc(e.type) + ' · ' + esc(e.ext.toUpperCase()) + '</span><span>' + esc(hsize(e.size)) + '</span><span>' + esc(hdate(e.mtime)) + '</span></div>' +
     bodyHtml +
-    '<div class="tip">公开版在线预览：文字内容提取自原文档，排版从简；完整效果请下载原文件用 WPS / Office 打开。</div>' +
+    '<div class="tip">' + (note ? esc(note) + ' ' : '') + '在线预览由本机直接渲染原文件生成，排版可能与 WPS / Office 略有差异；需要完全一致的效果请下载原文件打开。</div>' +
     '</div></div><script>\n' + GATE_JS + '\n</script></body></html>\n';
 }
 
-function buildPreview(e, srcPath) {
+async function buildPreview(e, srcPath) {
   const ext = e.ext.toLowerCase();
   try {
     if (ext === 'pdf') return { view: 'pdf', html: null };
     if (['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp'].includes(ext)) return { view: 'image', html: null };
-    if (ext === 'docx' || ext === 'xlsx' || ext === 'pptx') {
+    if (ext === 'docx' || ext === 'pptx' || ext === 'xlsx' || ext === 'xls') {
       const buf = fs.readFileSync(srcPath);
+      // 1) 优先：本机富预览（mammoth / SheetJS / 自研幻灯片渲染）
+      let rich = null;
+      try {
+        if (ext === 'docx') rich = await OFFICE.renderDocx(buf, e.id);
+        else if (ext === 'pptx') rich = OFFICE.renderPptx(buf, e.id, readZip);
+        else rich = OFFICE.renderXlsx(buf);
+      } catch (err) { rich = null; }
+      if (rich && rich.body) {
+        // 富预览 HTML 过大（>6MB）时退化为纯文字，避免页面过重
+        if (Buffer.byteLength(rich.body) > 6 * 1024 * 1024) {
+          rich = null;
+        } else {
+          return { view: 'page', html: viewPage(e, rich.body, rich.note || ''), assets: rich.assets || [] };
+        }
+      }
+      // 2) 降级：纯文字抽取
+      if (ext === 'xls') return { view: 'none', html: null };
       const zip = readZip(buf);
       if (!zip) return { view: 'none', html: null };
       if (ext === 'docx') {
@@ -251,12 +280,14 @@ function buildPreview(e, srcPath) {
 }
 
 // ---------- 主流程 ----------
-function main() {
+async function main() {
   const lib = JSON.parse(fs.readFileSync(SRC, 'utf8'));
   fs.rmSync(FILES_DIR, { recursive: true, force: true });
   fs.rmSync(VIEW_DIR, { recursive: true, force: true });
+  fs.rmSync(VIEW_MEDIA_DIR, { recursive: true, force: true });
   fs.mkdirSync(FILES_DIR, { recursive: true });
   fs.mkdirSync(VIEW_DIR, { recursive: true });
+  fs.mkdirSync(VIEW_MEDIA_DIR, { recursive: true });
 
   const kept = [];
   const dropped = { other: 0, sensitive: 0 };
@@ -284,12 +315,17 @@ function main() {
       if (buf && buf.length > 0) {
         const fileName = item.id + '.' + item.ext;
         fs.writeFileSync(path.join(FILES_DIR, fileName), buf);
-        const pv = buildPreview(item, e.path);
+        const pv = await buildPreview(item, e.path);
         let viewUrl = null;
         if (pv.html) {
           const vName = item.id + '.html';
           fs.writeFileSync(path.join(VIEW_DIR, vName), pv.html, 'utf8');
           viewUrl = 'view/' + vName;
+          if (pv.assets && pv.assets.length) {
+            const aDir = path.join(VIEW_MEDIA_DIR, item.id);
+            fs.mkdirSync(aDir, { recursive: true });
+            for (const a of pv.assets) fs.writeFileSync(path.join(aDir, a.name), a.buf);
+          }
         }
         item.hosted = true;
         item.file = 'files/' + fileName;
@@ -332,4 +368,4 @@ function main() {
   console.log('preview pages: ' + fs.readdirSync(VIEW_DIR).length + ', files: ' + fs.readdirSync(FILES_DIR).length);
 }
 
-main();
+main().catch(err => { console.error(err); process.exit(1); });

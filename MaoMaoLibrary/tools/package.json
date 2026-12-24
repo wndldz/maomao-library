@@ -1,0 +1,10 @@
+{
+  "name": "maomao-library-tools",
+  "private": true,
+  "description": "猫猫资料库：索引/公开版/预览构建工具依赖",
+  "dependencies": {
+    "mammoth": "1.13.1",
+    "xlsx": "0.18.5",
+    "@xmldom/xmldom": "0.8.15"
+  }
+}

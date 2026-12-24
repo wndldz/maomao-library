@@ -17,7 +17,7 @@
   };
   var PAGE = 60, PAGE_STEP = 80;
   var SHARE_CODE = 'TKHB6O47PC'; // 与部署链接里的 sharecode 保持一致
-  var OFFICE_EXT = { docx: 1, xlsx: 1, pptx: 1 };
+  var OFFICE_EXT = { docx: 1, xlsx: 1, pptx: 1, xls: 1 };
   function officeUrl(e) {
     var src = location.origin + '/' + e.file + '?sharecode=' + SHARE_CODE;
     return 'https://view.officeapps.live.com/op/view.aspx?src=' + encodeURIComponent(src);
@@ -133,11 +133,9 @@
     var typeInfo = e.type + (e.kind === 'folder' ? ' · ' + e.fileCount + ' 个文件' : '');
     var actions = '';
     if (e.hosted) {
-      if (OFFICE_EXT[e.ext] && e.file) {
-        actions += '<a class="act-open" href="' + esc(officeUrl(e)) + '" target="_blank" rel="noopener">查看</a>';
-        if (e.preview) actions += '<a class="act-text" href="' + esc(e.preview) + '" target="_blank" rel="noopener" title="纯文字版预览">文字版</a>';
-      } else if (e.view === 'page' && e.preview) {
+      if (e.view === 'page' && e.preview) {
         actions += '<a class="act-open" href="' + esc(e.preview) + '" target="_blank" rel="noopener">查看</a>';
+        if (OFFICE_EXT[e.ext] && e.file) actions += '<a class="act-text" href="' + esc(officeUrl(e)) + '" target="_blank" rel="noopener" title="用微软 Office 网页版打开（需要能访问外网）">Office网页版</a>';
       } else if (e.view === 'pdf' || e.view === 'image') {
         actions += '<a class="act-open" href="' + esc(e.file) + '" target="_blank" rel="noopener">查看</a>';
       }

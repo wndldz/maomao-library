@@ -95,10 +95,7 @@
     var typeInfo = e.type + (e.kind === 'folder' ? ' · ' + e.fileCount + ' 个文件' : '');
     var actions = '';
     if (e.hosted) {
-      if (OFFICE_EXT[e.ext] && e.file) {
-        actions += '<a class="btn-view" href="' + esc(officeUrl(e)) + '" target="_blank" rel="noopener">查看</a>';
-        if (e.preview) actions += '<a class="btn-dl" href="' + esc(e.preview) + '">文字版</a>';
-      } else if (e.view === 'page' && e.preview) {
+      if (e.view === 'page' && e.preview) {
         actions += '<a class="btn-view" href="' + esc(e.preview) + '">查看</a>';
       } else if (e.view === 'pdf' || e.view === 'image') {
         actions += '<a class="btn-view" href="' + esc(e.file) + '" target="_blank" rel="noopener">查看</a>';
