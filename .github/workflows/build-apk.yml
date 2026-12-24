@@ -25,12 +25,47 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      # 正式签名密钥：仓库里已有 AndroidApp/keystore/release.jks 时直接复用（保证后续版本可覆盖升级）；
+      # 首次构建时自动生成，并把生成的密钥作为 artifact 上传，提交回仓库后即可长期固定。
+      - name: Prepare signing key
+        working-directory: AndroidApp
+        run: |
+          if [ ! -f keystore/release.jks ]; then
+            mkdir -p keystore
+            keytool -genkeypair -v -keystore keystore/release.jks -alias maomao \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass maomao2026 -keypass maomao2026 \
+              -dname "CN=MaoMao Library, OU=Dev, O=MaoMao, L=Weifang, ST=Shandong, C=CN"
+          fi
+
       - name: Build debug APK
         working-directory: AndroidApp
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Build release APK (signed)
+        working-directory: AndroidApp
+        run: |
+          gradle assembleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file="$PWD/keystore/release.jks" \
+            -Pandroid.injected.signing.store.password=maomao2026 \
+            -Pandroid.injected.signing.key.alias=maomao \
+            -Pandroid.injected.signing.key.password=maomao2026
+
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: MaoMaoLibrary-debug-apk
           path: AndroidApp/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaoMaoLibrary-release-apk
+          path: AndroidApp/app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload signing key
+        uses: actions/upload-artifact@v4
+        with:
+          name: signing-key
+          path: AndroidApp/keystore/release.jks
+          if-no-files-found: ignore
